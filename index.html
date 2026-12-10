@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between Visits</title>
+<meta name="claude:search" content="One-page site for Between Visits, a nurse-led patient retention department for med spas and GLP-1 weight-loss clinics in the US and Australia. Eight numbered screens: a rounded photo hero, a retention revenue calculator, why patients leave with a video, the Between-Visits Cadence, a comparison with in-house staff, proof, three ways to start, FAQ and a booking call to action. White, charcoal, slate accent, line-by-line text reveals, smooth scroll.">
+<meta property="og:title" content="Between Visits. Your patients don't quit at the appointment. They quit between them.">
+<meta property="og:description" content="A nurse-led retention department for GLP-1, peptide and aesthetic clinics. Free retention audit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: white, charcoal, one cold accent. 12-col grid offset left, numbered sections, three radii, fixed type scale, line reveals. */
+  --bg:#FFFFFF; --ink:#111111; --muted:#7A7A7A; --dim:#C9C9C9; --hair:rgba(17,17,17,.12); --soft:#F5F5F5; --dark:#111111; --accent:#D9892B; --accent-soft:#FBEFDF;
+  --glass:rgba(17,17,17,.4); --glass-b:rgba(255,255,255,.22);
+  --ice:rgba(255,255,255,.55); --ice-b:rgba(17,17,17,.1); --ice-s:0 1px 0 rgba(255,255,255,.9) inset, 0 20px 50px rgba(17,17,17,.06);
+  --font:"Helvetica Neue","Inter",Helvetica,Arial,system-ui,sans-serif;
+  --r-media:32px; --r-panel:16px; --r-ctl:8px;
+  --t1:clamp(44px,7vw,112px); --t2:clamp(34px,4.4vw,64px); --t3:clamp(24px,2.4vw,32px); --t4:20px; --t5:17px; --t6:15px; --t7:13px; --t8:11px;
+}
+html{color-scheme:light;scroll-behavior:auto}
+html[data-theme="dark"]{--bg:#0E0E0E; --ink:#F2F2F2; --muted:#8C8C8C; --dim:#3A3A3A; --hair:rgba(255,255,255,.14); --soft:#171717; --dark:#F2F2F2; --accent:#E8A24A; --accent-soft:#2A1F10; --ice:rgba(255,255,255,.05); --ice-b:rgba(255,255,255,.12); --ice-s:0 1px 0 rgba(255,255,255,.06) inset; color-scheme:dark}
+html[data-theme="dark"] .btn{background:#F2F2F2;color:#0E0E0E}html[data-theme="dark"] .btn:hover{background:#fff}html[data-theme="dark"] .btn.light{background:#F2F2F2;color:#0E0E0E}
+
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background .4s,color .4s;font-family:var(--font);font-size:var(--t5);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.045em;line-height:0.98;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.grid{width:min(1280px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.c-12{grid-column:1/-1}.c-10{grid-column:1/11}.c-8{grid-column:1/9}.c-7{grid-column:1/8}.c-6{grid-column:1/7}.c-5{grid-column:1/6}.c-5r{grid-column:8/-1}.c-6r{grid-column:7/-1}.c-4r{grid-column:9/-1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:#fff;text-decoration:none;padding:16px 24px;border-radius:999px;font-weight:500;font-size:var(--t6);border:0;cursor:pointer;white-space:nowrap;transition:background .2s;will-change:transform}
+.btn:hover{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn.light{background:#fff;color:#111}.btn.light:hover{background:#111;color:#fff;box-shadow:none}
+.btn .ar{display:inline-block;transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.idx{font-size:var(--t8);color:var(--muted);letter-spacing:.22em;text-transform:uppercase;font-variant-numeric:tabular-nums;display:flex;gap:12px;align-items:center}
+.idx::after{content:"";flex:1;height:1px;background:var(--hair)}
+.h2{font-size:var(--t2);margin-top:28px;max-width:16ch}
+.h2,.stmt,.hero h1{will-change:transform}
+.lead{font-size:var(--t4);color:var(--muted);max-width:50ch;line-height:1.45}
+.box{background:var(--bg);border:1px solid var(--hair);border-radius:var(--r-panel)}
+.panel{background:var(--soft);border:1px solid var(--hair);color:var(--ink);border-radius:var(--r-media)}
+.micro{font-size:var(--t7);color:var(--muted)}
+section{padding:clamp(72px,9vw,144px) 0}
+section + section{padding-top:0}
+.idx + .h2{margin-top:32px}
+img{max-width:100%;display:block}
+.bw{filter:none}
+.skw{will-change:transform}
+.sl{overflow:hidden}.sl .ln{display:block;transform:translateY(110%);will-change:transform}
+.clip{clip-path:inset(100% 0 0 0);will-change:clip-path}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sl .ln{transform:none}.clip{clip-path:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<style>
+#pre{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;overflow:hidden}
+#pre .bgimg{position:absolute;inset:-6%;background:url(hero.jpg) center 30%/cover no-repeat;filter:blur(18px) brightness(1.35);opacity:.45}
+#pre .cnt{position:relative;display:grid;justify-items:center;gap:14px}
+#pre .n{font-size:clamp(56px,8vw,120px);font-weight:300;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;color:#111}
+#pre .bar{width:min(220px,40vw);height:1px;background:#111;transform-origin:0 50%;transform:scaleX(0)}
+</style>
+<div id="pre" aria-hidden="true"><div class="bgimg"></div><div class="cnt"><div class="n" id="preN">0%</div><div class="bar" id="preBar"></div></div></div>
+
+<!-- NAV -->
+<style>
+#nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;transition:background .3s,color .3s,border-color .3s,transform .3s;opacity:0}
+#nav.on{background:var(--bg);color:var(--ink);border-color:var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+#nav .logo{font-weight:600;letter-spacing:-0.02em;font-size:var(--t6);text-decoration:none;margin-right:12px}
+#nav .links{display:flex;gap:2px}
+#nav .links a{text-decoration:none;font-size:var(--t7);padding:9px 12px;border-radius:999px;opacity:.75;transition:opacity .2s,background .2s}
+#nav .links a:hover,#nav .links a.act{opacity:1;background:rgba(127,127,127,.15)}
+#nav .links a.act{box-shadow:0 0 0 1px var(--accent) inset}
+#nav .btn{padding:10px 16px;font-size:var(--t7);margin-left:4px}
+#nav .tgl{width:44px;height:26px;border-radius:999px;border:1px solid currentColor;background:transparent;margin-left:8px;position:relative;cursor:pointer;opacity:.8}
+#nav .tgl span{position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:currentColor;transition:transform .3s}
+html[data-theme="dark"] #nav .tgl span{transform:translateX(18px)}
+#nav.on .btn{background:var(--dark);color:#fff}
+@media (max-width:900px){#nav{display:none}}
+#mbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;display:none}
+#mbar .btn{width:100%;justify-content:center;box-sizing:border-box;padding:18px}
+@media (max-width:900px){#mbar{display:block}}
+</style>
+<div id="nav"><a class="logo" href="#top">Between Visits</a><div class="links"><a href="#cost">Cost</a><a href="#why">Why</a><a href="#method">Method</a><a href="#compare">Compare</a><a href="#proof">Proof</a><a href="#start">Start</a><a href="#faq">FAQ</a></div><button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode"><span></span></button><a class="btn light" href="#book">Book an audit</a></div>
+<div id="mbar"><a class="btn" href="#book">Book a free retention audit</a></div>
+
+<!-- 01 HERO -->
+<style>
+#top{padding:16px 16px 0}
+.hero{position:relative;height:calc(100vh - 32px);min-height:640px;max-height:1000px;border-radius:var(--r-media);overflow:hidden;background:var(--dark);color:#fff}
+.hero .media{position:absolute;inset:-4%;will-change:transform}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:68% 22%;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.35) 0%,rgba(17,17,17,0) 26%,rgba(17,17,17,0) 48%,rgba(17,17,17,.82) 100%),linear-gradient(90deg,rgba(17,17,17,.5) 0%,rgba(17,17,17,0) 60%)}
+.hero .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 32px;font-size:var(--t8);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);z-index:3;font-variant-numeric:tabular-nums}
+
+.hero .copy{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 clamp(24px,4.5vw,64px) clamp(32px,5vw,64px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
+.hero h1{font-size:clamp(40px,6.6vw,108px);max-width:9.5ch;letter-spacing:-0.05em;line-height:.94}
+.hero h1 .ln{white-space:nowrap}
+.hero .side{display:grid;gap:16px;max-width:380px;justify-items:start}
+.hero .side .btn{animation:float 4s ease-in-out infinite;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero .sub{font-size:var(--t5);color:rgba(255,255,255,.82);line-height:1.45}
+.hero .micro{color:rgba(255,255,255,.55)}
+@media (max-width:900px){.hero{height:calc(100svh - 32px);min-height:580px}.hero .media img{object-position:62% 20%}.hero .copy{grid-template-columns:1fr;padding:0 22px 96px 22px}.hero .top{padding:20px 22px}}
+</style>
+<section id="top"><div class="hero">
+  <div class="media"><img class="bw" src="hero.jpg" alt="" width="1200" height="1800"><div class="shade"></div></div>
+  <div class="top"><span>Between Visits</span><span>Patient retention for GLP-1, peptide and aesthetic clinics</span><span>US · AU</span></div>
+  <div class="copy">
+    <h1 class="sl" id="heroH"><span class="ln">Your patients don't quit</span><span class="ln">at the appointment.</span><span class="ln">They quit between them.</span></h1>
+    <div class="side" id="heroS">
+      <a class="btn light" href="#book">Book a free retention audit <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 THE COST -->
+<style>
+.calc{padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.calc .lead{margin-top:16px}
+.calc .fields{display:grid;gap:14px;margin-top:28px}
+.calc label{display:grid;gap:8px;font-size:var(--t7);color:var(--muted)}
+.calc input{font:inherit;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:var(--r-ctl);padding:14px 16px;width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.out{display:grid;gap:12px;align-content:center}
+.otile{background:var(--bg);border:1px solid var(--hair);border-radius:var(--r-panel);padding:22px 24px;display:grid;gap:6px}
+.otile .n{font-size:clamp(32px,3.8vw,56px);font-weight:700;letter-spacing:-0.035em;font-variant-numeric:tabular-nums;line-height:1}
+.otile .l{color:var(--muted);font-size:var(--t7)}
+.otile.hot{background:var(--accent);color:#111;border-color:var(--accent)}.otile.hot .l{color:inherit;opacity:.75}
+.otile{transition:transform .3s}.otile:hover{transform:translateY(-3px)}
+.calc .fine{font-size:var(--t8);color:var(--muted);margin-top:12px;line-height:1.5}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+</style>
+<section id="cost"><div class="grid">
+  <div class="c-12 panel calc rv">
+    <div>
+      <div class="idx">02 The cost</div>
+      <h2 class="h2 sl">Every patient who stops is revenue walking out the door.</h2>
+      <p class="lead">Lost refills, lost renewals, lost rebookings, from patients you already paid to bring in. Put your numbers in.</p>
+      <div class="fields">
+        <label for="pts">Active weight-loss patients<input id="pts" type="number" min="0" step="10" value="300"></label>
+        <label for="price">Average monthly program price ($)<input id="price" type="number" min="0" step="25" value="400"></label>
+        <label for="rate">Share of patients who stop within 12 months (%)<input id="rate" type="number" min="0" max="100" step="1" value="54"></label>
+      </div>
+      <p class="fine">Estimate only, based on your inputs. Default stop rate from Rodriguez et al., JAMA Network Open, 2025.</p>
+    </div>
+    <div class="out">
+      <div class="otile"><div class="n" id="o1" data-n="162">162</div><div class="l">patients likely to stop this year</div></div>
+      <div class="otile hot"><div class="n" id="o2" data-n="64800">$64,800</div><div class="l">monthly revenue at risk</div></div>
+      <div class="otile"><div class="n" id="o3" data-n="144000">$144,000</div><div class="l">kept per year for every 10% more patients retained</div></div>
+      <p style="font-size:var(--t6);color:var(--muted);line-height:1.5">A retention department pays for itself with the first handful of patients kept. The rest is margin you were already losing.</p>
+      <a class="btn" href="#book" style="justify-self:start">Book a free retention audit <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 WHY THEY LEAVE -->
+<style>
+.stmt{font-size:var(--t2);font-weight:500;letter-spacing:-0.03em;line-height:1.08;max-width:22ch;margin-top:28px}
+.stmt .w{color:var(--dim);transition:color .2s}
+.stmt .w.on{color:var(--ink)}
+.why{margin-top:56px}
+.why .txt{display:grid;gap:24px;align-content:start}
+.why .txt p{color:var(--muted);max-width:46ch;line-height:1.55}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num{border-top:2px solid var(--accent);padding-top:16px;display:grid;gap:6px;transition:transform .3s}.num:hover{transform:translateY(-3px)}
+.num b{font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
+.num span{font-size:var(--t7);color:var(--muted);line-height:1.45}
+.num a{color:var(--muted);font-size:var(--t8)}
+.video{position:relative;border-radius:var(--r-media);overflow:hidden;background:#222;aspect-ratio:4/5;display:grid;place-items:center;color:#fff;text-align:center}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.85}
+.video .play{position:relative;z-index:1;display:grid;gap:12px;justify-items:center;padding:24px}
+.video .btnp{width:76px;height:76px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);display:grid;place-items:center;font-size:24px;transition:transform .3s}
+.video:hover .btnp{transform:scale(1.06)}
+.video b{font-weight:500;font-size:var(--t5)}
+.video span{font-size:var(--t7);color:rgba(255,255,255,.65)}
+@media (max-width:900px){.why .c-6,.why .c-5r{grid-column:1/-1}.video{aspect-ratio:4/4;margin-top:24px}}
+</style>
+<section id="why"><div class="grid">
+  <div class="c-12 idx">03 Why they leave</div>
+  <p class="c-10 stmt" id="stmt">Not because the medication failed. Because no one checked in between appointments.</p>
+  <div class="c-12 grid why" style="width:100%">
+    <div class="c-6 txt rv">
+      <div class="nums">
+        <div class="num"><b data-count="53.6" data-suffix="%">53.6%</b><span>of adults on a GLP-1 for weight stop within one year. 72.2% by year two.</span><a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2829779" target="_blank" rel="noopener">JAMA Network Open, 2025. US data, 125,474 adults.</a></div>
+        <div class="num"><b>1 in 12</b><span>are still on the drug at three years.</span><a href="https://www.primetherapeutics.com/documents/d/primetherapeutics/prime-therapeutics_glp-1-therapy-to-treat-obesity-among-members-without-diabetes_three-year-persistence" target="_blank" rel="noopener">Prime Therapeutics, 2025.</a></div>
+      </div>
+      <p>Side effects. A plateau at week six. A refill question at 9pm with no one to ask. None of it needs a provider. All of it needs a nurse who picks up.</p>
+      <p>After coaching thousands of weight-loss patients, our clinical lead saw it program after program: what kept patients going wasn't the medication alone. It was a nurse they could reach between visits. In one 10,000+ member program, that coaching was one of the reasons patients signed up, including patients who switched from other providers.</p>
+    </div>
+    <div class="c-5r video clip">
+      <img class="bw" src="kae.jpg" alt="" loading="lazy">
+      <div class="play"><div class="btnp" aria-hidden="true">&#9654;</div><b>Kae on the gap between visits</b><span>90 seconds. Video coming.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 WHAT WE DO -->
+<style>
+.tl{margin-top:64px;position:relative;overflow-x:auto;padding:8px 0 4px}
+.tl svg{width:100%;min-width:860px;height:auto;display:block;overflow:visible}
+.tl .path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.tl .node{fill:var(--accent);stroke:var(--ink);stroke-width:2;transform-origin:center;transform-box:fill-box;transform:scale(0)}
+.tl .pulse{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-origin:center;transform-box:fill-box}
+.tl text{font-family:var(--font);fill:var(--ink)}
+.tl .lbl{font-size:16px;font-weight:700;letter-spacing:-0.02em}
+.tl .sub{font-size:11px;fill:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.tl .tick{font-size:11px;fill:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.outs .o{border-top:1px solid var(--ink);padding-top:20px;display:grid;gap:14px;align-content:start;transition:transform .3s}
+.outs .o:hover{transform:translateY(-3px)}
+.outs .ic{width:40px;height:40px}
+.outs .ic *{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.outs .o:hover .ic *{stroke:var(--accent)}
+.outs .o{border-top-color:var(--hair)}.outs .o:hover{border-top-color:var(--accent)}
+.outs b{font-weight:700;font-size:var(--t5);letter-spacing:-0.01em}
+.outs span{color:var(--muted);font-size:var(--t6);line-height:1.5}
+@media (max-width:900px){.outs{grid-template-columns:1fr}}
+</style>
+<section id="method"><div class="grid">
+  <div class="c-12 idx">04 What we do</div>
+  <h2 class="c-8 h2 sl">Retention is a department, not a reminder text.</h2>
+  <p class="c-6r lead" style="margin-top:28px">We install one inside your clinic. Nurses and trained support staff under your clinic's name, led by a US-licensed RN, running a cadence timed to the five moments patients fall off.</p>
+  <div class="c-12 tl" id="tl">
+    <svg viewBox="0 0 1200 220" aria-label="The Between-Visits Cadence: five touchpoints from day three to at-risk">
+      <text class="tick" x="0" y="14">Patient starts</text>
+      <text class="tick" x="1200" y="14" text-anchor="end">Month 6 and beyond</text>
+      <path class="path" pathLength="1" d="M0 110 C 150 110, 150 60, 300 60 S 450 160, 600 160 S 750 60, 900 60 S 1050 110, 1200 110"/>
+      <g class="pt" data-x="60"><circle class="pulse" cx="60" cy="98" r="22"/><circle class="node" cx="60" cy="98" r="10"/><text class="lbl" x="60" y="150" text-anchor="middle">Day 3</text><text class="sub" x="60" y="172" text-anchor="middle">First check-in</text></g>
+      <g class="pt"><circle class="pulse" cx="300" cy="60" r="22"/><circle class="node" cx="300" cy="60" r="10"/><text class="lbl" x="300" y="112" text-anchor="middle">Week 2</text><text class="sub" x="300" y="134" text-anchor="middle">Side effects</text></g>
+      <g class="pt"><circle class="pulse" cx="600" cy="160" r="22"/><circle class="node" cx="600" cy="160" r="10"/><text class="lbl" x="600" y="132" text-anchor="middle">Monthly</text><text class="sub" x="600" y="110" text-anchor="middle">Progress</text></g>
+      <g class="pt"><circle class="pulse" cx="900" cy="60" r="22"/><circle class="node" cx="900" cy="60" r="10"/><text class="lbl" x="900" y="112" text-anchor="middle">Pre-refill</text><text class="sub" x="900" y="134" text-anchor="middle">Before it's missed</text></g>
+      <g class="pt"><circle class="pulse" cx="1140" cy="110" r="22"/><circle class="node" cx="1140" cy="110" r="10"/><text class="lbl" x="1140" y="162" text-anchor="middle">At-risk</text><text class="sub" x="1140" y="184" text-anchor="middle">Save call</text></g>
+    </svg>
+  </div>
+  <div class="c-12 outs rv">
+    <div class="o"><svg class="ic" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 12v8l5 3"/></svg><b>Caught in time</b><span>At-risk patients get a nurse before they're lost, not after.</span></div>
+    <div class="o"><svg class="ic" viewBox="0 0 40 40"><path d="M8 30c0-6 5-10 12-10s12 4 12 10"/><circle cx="20" cy="13" r="5"/><path d="M30 8l2 2 4-4"/></svg><b>Providers protected</b><span>Coaching and check-ins inside your protocols. Dosing and prescribing stay with them.</span></div>
+    <div class="o"><svg class="ic" viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="22" rx="3"/><path d="M12 25l6-6 4 4 6-8"/></svg><b>Seen in the numbers</b><span>A monthly report: contacted, kept, reactivated, escalated.</span></div>
+  </div>
+</div></section>
+
+<!-- 05 COVERAGE -->
+<style>
+.cov{margin-top:64px;display:grid;grid-template-columns:220px repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.cov .h{padding:18px 0;font-size:var(--t8);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--hair)}
+.cov .h.last{color:var(--ink)}
+.cov .r{padding:22px 0;font-size:var(--t6);font-weight:700;border-bottom:1px solid var(--hair);display:flex;align-items:center}
+.cov .c{padding:22px 0;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:14px}
+.cov .c.last{background:var(--accent-soft);padding-left:14px;margin-left:-14px;padding-right:14px;border-radius:0}
+.ring{width:36px;height:36px;flex:none}
+.ring circle{fill:none;stroke-width:3.5;stroke-linecap:round}
+.ring .bg{stroke:var(--hair)}
+.ring .fg{stroke:var(--ink);transition:stroke .3s}
+.cov .c.last .ring .fg{stroke:var(--accent)}
+.cov .c:hover .ring{transform:scale(1.12)}.ring{transition:transform .3s}stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center}
+.cov .v{font-size:var(--t7);color:var(--muted)}
+.cov .c.last .v{color:var(--ink)}
+.cov .tot{padding:22px 0;display:flex;align-items:center;gap:14px;font-size:var(--t6)}
+.cov .tot b{font-size:var(--t3);font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.cov .tot.last{background:var(--accent-soft);padding-left:14px;margin-left:-14px;border-radius:0 0 var(--r-panel) var(--r-panel)}
+.cov .h.last{background:var(--accent-soft);padding-left:14px;margin-left:-14px;border-radius:var(--r-panel) var(--r-panel) 0 0}
+.cov .leg{grid-column:1/-1;padding-top:16px;font-size:var(--t7);color:var(--muted)}
+@media (max-width:900px){.cov{grid-template-columns:1fr 1fr 1fr 1fr}.cov .r{grid-column:1/-1;padding-bottom:8px;border-bottom:0}.cov .h:first-child{display:none}.cov .c{padding-top:8px}.cov .v{display:none}}
+</style>
+<section id="compare"><div class="grid">
+  <div class="c-12 idx">05 Coverage between visits</div>
+  <h2 class="c-8 h2 sl">Who is actually there at each moment?</h2>
+  <div class="c-12 cov" id="cov">
+    <div class="h">Moment</div><div class="h">Front desk</div><div class="h">Automated texts</div><div class="h last">Retention department</div>
+
+    <div class="r">Day 3</div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.25"/></svg><span class="v">When there's time</span></div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.5"/></svg><span class="v">A text, if opened</span></div>
+    <div class="c last"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="1"/></svg><span class="v">Nurse call, every patient</span></div>
+
+    <div class="r">Week 2</div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0"/></svg><span class="v">No</span></div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.25"/></svg><span class="v">Generic reminder</span></div>
+    <div class="c last"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="1"/></svg><span class="v">Side-effect check</span></div>
+
+    <div class="r">Side-effect question</div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.25"/></svg><span class="v">Routes to a provider</span></div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0"/></svg><span class="v">Can't</span></div>
+    <div class="c last"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="1"/></svg><span class="v">Nurse answers, escalates</span></div>
+
+    <div class="r">Refill due</div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.25"/></svg><span class="v">Usually after</span></div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0.5"/></svg><span class="v">Reminder only</span></div>
+    <div class="c last"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="1"/></svg><span class="v">Call before, call after</span></div>
+
+    <div class="r">Gone quiet</div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0"/></svg><span class="v">Nobody notices</span></div>
+    <div class="c"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="0"/></svg><span class="v">Unsubscribed</span></div>
+    <div class="c last"><svg class="ring" viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="1" data-v="1"/></svg><span class="v">Save call, same week</span></div>
+
+    <div class="r">Coverage</div>
+    <div class="tot"><b data-count="15" data-suffix="%">0%</b></div>
+    <div class="tot"><b data-count="25" data-suffix="%">0%</b></div>
+    <div class="tot last"><b data-count="100" data-suffix="%">0%</b></div>
+    <div class="leg">Ring fill shows how much of each moment is covered by a person who can act on it. Illustrative, based on how most clinics run today.</div>
+  </div>
+</div></section>
+
+<!-- 06 PROOF -->
+<style>
+.dash{margin-top:64px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.card{border:1px solid var(--hair);border-radius:var(--r-panel);padding:28px;display:grid;gap:16px;align-content:start;background:var(--bg);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.card .k{font-size:var(--t8);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card .big{font-size:clamp(40px,4.6vw,72px);font-weight:700;letter-spacing:-0.045em;line-height:.95;font-variant-numeric:tabular-nums}
+.card .d{font-size:var(--t7);color:var(--muted);line-height:1.5}
+.card svg{width:100%;height:auto;display:block;overflow:visible}
+.bar{fill:var(--accent);rx:4}
+.bar.lo{fill:var(--dim)}
+.card .ax{font-family:var(--font);font-size:11px;fill:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.card .val{font-family:var(--font);font-size:13px;font-weight:700;fill:var(--ink)}
+.card.lead{grid-row:span 2;display:grid;grid-template-rows:auto 1fr auto}
+.card.lead img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top;border-radius:var(--r-ctl)}
+.card.lead h3{font-size:var(--t3);letter-spacing:-0.03em}
+.card.lead .role{color:var(--muted);font-size:var(--t7);line-height:1.5}
+.card.wide{grid-column:2/-1}
+.rep{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rep div{border-top:1px solid var(--hair);padding-top:10px;display:grid;gap:4px}
+.rep b{font-size:var(--t4);font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.rep span{font-size:var(--t8);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.spark{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;fill:none;stroke-dasharray:1;stroke-dashoffset:1}
+.sparkfill{fill:var(--accent);opacity:.12}
+@media (max-width:900px){.dash{grid-template-columns:1fr 1fr}.card.lead{grid-column:1/-1;grid-row:auto}.card.wide{grid-column:1/-1}.rep{grid-template-columns:1fr 1fr}}
+</style>
+<section id="proof"><div class="grid">
+  <div class="c-12 idx">06 Proof</div>
+  <h2 class="c-8 h2 sl">Our clinical lead has done this before.</h2>
+  <div class="c-12 dash">
+    <div class="card lead rv">
+      <img src="kae.jpg" alt="Karen Grace Genon, RN" class="clip">
+      <div><h3>Karen Grace Genon, RN</h3><p class="role">Clinical Operations Lead. US-licensed. GLP-1, peptide and aesthetic programs.</p></div>
+      <p class="d">These are our clinical lead's results. Your clinic's first case study is the one we build together.</p>
+    </div>
+    <div class="card rv">
+      <div class="k">Weight-loss program, nurse coaching</div>
+      <div class="big"><span data-count="10000" data-plus="+" data-int="1">0</span></div>
+      <svg viewBox="0 0 300 120" aria-label="Members grew from 1,500 to over 10,000 in four months">
+        <rect class="bar lo grow" x="40" y="104" width="80" height="16" rx="4" data-h="16"/>
+        <rect class="bar grow" x="180" y="10" width="80" height="110" rx="4" data-h="110"/>
+        <text class="val" x="80" y="96" text-anchor="middle">1,500</text>
+        <text class="val" x="220" y="2" text-anchor="middle">10,000+</text>
+        <text class="ax" x="80" y="118" dy="14" text-anchor="middle">Start</text>
+        <text class="ax" x="220" y="118" dy="14" text-anchor="middle">Month 4</text>
+      </svg>
+      <p class="d">Members supported while the program grew. Coaching was one of the reasons patients chose it.</p>
+    </div>
+    <div class="card rv">
+      <div class="k">Nurse-led program, stalled</div>
+      <div class="big"><span data-count="100" data-int="1">0</span></div>
+      <svg viewBox="0 0 300 120" aria-label="Active patients went from 6 to 100 in two weeks">
+        <rect class="bar lo grow" x="40" y="113" width="80" height="7" rx="3" data-h="7"/>
+        <rect class="bar grow" x="180" y="10" width="80" height="110" rx="4" data-h="110"/>
+        <text class="val" x="80" y="105" text-anchor="middle">6</text>
+        <text class="val" x="220" y="2" text-anchor="middle">100</text>
+        <text class="ax" x="80" y="118" dy="14" text-anchor="middle">Start</text>
+        <text class="ax" x="220" y="118" dy="14" text-anchor="middle">Week 2</text>
+      </svg>
+      <p class="d">Active patients after rewriting the call script, the process, the SOPs, and training 3 callers.</p>
+    </div>
+    <div class="card wide rv">
+      <div class="k">What your monthly report looks like, illustrative</div>
+      <svg viewBox="0 0 600 90" aria-label="Illustrative refill rate trend over twelve weeks">
+        <path class="sparkfill" d="M0 70 L50 66 L100 68 L150 58 L200 54 L250 50 L300 44 L350 42 L400 36 L450 30 L500 28 L550 22 L600 20 L600 90 L0 90Z"/>
+        <path class="spark" pathLength="1" d="M0 70 L50 66 L100 68 L150 58 L200 54 L250 50 L300 44 L350 42 L400 36 L450 30 L500 28 L550 22 L600 20"/>
+        <text class="ax" x="0" y="88">Week 1</text><text class="ax" x="600" y="88" text-anchor="end">Week 12</text>
+      </svg>
+      <div class="rep">
+        <div><b>Refill rate</b><span>this month vs last</span></div>
+        <div><b>At-risk kept</b><span>reached and retained</span></div>
+        <div><b>Reactivated</b><span>lapsed, back</span></div>
+        <div><b>Escalated</b><span>to your providers</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 07 HOW TO START -->
+<style>
+.stairs{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+.step{border:1px solid var(--hair);border-radius:var(--r-panel);padding:32px;display:grid;gap:12px;align-content:start;background:var(--bg);transform-origin:bottom;position:relative;overflow:hidden}
+.step.s1{min-height:300px;background:var(--accent);color:#111;border-color:var(--accent)}
+.step{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}.step:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 24px 50px rgba(0,0,0,.08)}
+.step.s2{min-height:360px}
+.step.s3{min-height:420px}
+.step .k{font-size:var(--t8);letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+.step h3{font-size:var(--t3);letter-spacing:-0.03em}
+.step p{font-size:var(--t6);line-height:1.5;opacity:.75}
+.step .n{position:absolute;right:20px;bottom:10px;font-size:clamp(80px,10vw,160px);font-weight:700;letter-spacing:-0.06em;line-height:1;opacity:.06;pointer-events:none}
+.step .btn{justify-self:start;margin-top:8px}
+.step.s1 .btn{background:#111;color:#fff}.step.s1 .btn:hover{background:#fff;color:#111}
+.step .tagline{font-size:var(--t7);opacity:.7;margin-top:auto}
+.audit{margin-top:16px;transition:transform .35s}
+.audit:hover{transform:translateY(-2px)}
+.audit{border:1px solid var(--hair);border-radius:var(--r-panel);padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:center;background:var(--soft)}
+.audit h3{font-size:var(--t3);letter-spacing:-0.03em;margin-top:8px}
+.audit .k{font-size:var(--t8);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.audit .d{color:var(--muted);font-size:var(--t6);margin-top:10px;max-width:40ch;line-height:1.5}
+.sheetv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sheetv .cell{background:var(--bg);border:1px solid var(--hair);border-radius:var(--r-ctl);padding:16px;display:grid;gap:6px}
+.sheetv .cell b{font-size:26px;font-weight:700;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sheetv .cell span{font-size:var(--t8);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.sheetv .cell.hot{background:var(--accent);color:#111;border-color:var(--accent)}.sheetv .cell.hot span{color:inherit;opacity:.75}
+.sheetv .cell{transition:transform .3s}.sheetv .cell:hover{transform:translateY(-3px)}
+.sheetv .cell .mini{height:4px;background:var(--hair);border-radius:2px;overflow:hidden}
+.sheetv .cell .mini i{display:block;height:100%;background:var(--ink);width:0}
+.sheetv .cell.hot .mini{background:rgba(0,0,0,.15)}.sheetv .cell.hot .mini i{background:#111}
+.sheetv .cell .mini i{background:var(--accent)}
+@media (max-width:900px){.stairs{grid-template-columns:1fr}.step,.step.s1,.step.s2,.step.s3{min-height:0}.audit{grid-template-columns:1fr}.sheetv{grid-template-columns:1fr 1fr}}
+</style>
+<section id="start"><div class="grid">
+  <div class="c-12 idx">07 How to start</div>
+  <h2 class="c-8 h2 sl">See the results before you commit.</h2>
+  <div class="c-12 stairs" id="stairs">
+    <div class="step s1"><div class="k">Step one, free</div><h3>Retention audit</h3><p>Your patient list, reviewed. Who's at risk, who lapsed, what's recoverable. 30 minutes.</p><p class="tagline">If it isn't worth it, we'll say so.</p><a class="btn" href="#book">Book a free retention audit</a><div class="n">01</div></div>
+    <div class="step s2"><div class="k">Step two</div><h3>30-day pilot</h3><p>A fixed group of your patients. You see the calls, the escalations and the report before deciding anything bigger.</p><div class="n">02</div></div>
+    <div class="step s3"><div class="k">Step three</div><h3>Your retention department</h3><p>A dedicated team sized to your patient count, led by our clinical lead, with a report on your desk every month.</p><div class="n">03</div></div>
+  </div>
+  <div class="c-12 audit rv">
+    <div><span class="k">What the audit returns</span><h3>One page. Your numbers.</h3><p class="d">Illustrative figures. Yours come from your patient list.</p></div>
+    <div class="sheetv">
+      <div class="cell"><b data-count="312" data-int="1">0</b><span>active patients</span><div class="mini"><i data-w="100"></i></div></div>
+      <div class="cell"><b data-count="47" data-int="1">0</b><span>at risk this month</span><div class="mini"><i data-w="15"></i></div></div>
+      <div class="cell"><b data-count="126" data-int="1">0</b><span>lapsed, 6 months</span><div class="mini"><i data-w="40"></i></div></div>
+      <div class="cell hot"><b data-count="18800" data-money="1" data-int="1">$0</b><span>at risk, monthly</span><div class="mini"><i data-w="100"></i></div></div>
+      <div class="cell"><b data-count="38" data-int="1">0</b><span>likely reachable</span><div class="mini"><i data-w="30"></i></div></div>
+      <div class="cell hot"><b data-count="15200" data-money="1" data-int="1">$0</b><span>recoverable, monthly</span><div class="mini"><i data-w="81"></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 FAQ + ASK + FOOTER -->
+<style>
+.faqwrap{margin-top:48px}
+.intro{font-size:var(--t3);font-weight:500;letter-spacing:-0.02em;line-height:1.25;color:var(--dim);max-width:20ch}
+.qcycle{margin-top:36px;height:2.6em;position:relative;font-size:var(--t4);color:var(--muted);font-weight:400}
+.qcycle span{position:absolute;left:0;top:0;opacity:0;max-width:28ch}
+.intro b{font-weight:500;color:var(--ink)}
+details{border-top:1px solid var(--hair)}
+details:last-child{border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-weight:500;font-size:var(--t5)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;font-weight:300;color:var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+details[open] summary::after{transform:rotate(45deg);color:var(--accent)}
+summary:hover{color:var(--accent)}
+details p{color:var(--muted);padding:0 0 24px;max-width:60ch;line-height:1.55;font-size:var(--t6)}
+#book{padding:0 16px 16px}
+.cta{padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;width:min(1280px,100%);margin:0 auto;box-sizing:border-box}
+.cta .k{font-size:var(--t7);color:var(--muted)}
+.cta h2{font-size:var(--t2);margin-top:16px;max-width:16ch}
+.cta p{color:var(--muted);margin-top:14px;max-width:50ch;line-height:1.5}
+.cta .num{border-top:1px solid var(--hair);margin-top:22px;padding-top:14px;font-size:var(--t5)}
+.cta .num b{color:var(--accent)}
+.cta .num b{font-weight:500;font-size:var(--t3);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+footer{margin:24px auto 0;color:var(--ink);padding:clamp(40px,5vw,64px) 0 28px;width:min(1280px,100%);border-top:1px solid var(--ink);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;font-size:var(--t6)}
+footer .logo{font-weight:600;font-size:var(--t4);letter-spacing:-0.02em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none;color:var(--muted)}footer a:hover{color:var(--ink)}
+footer .clock{font-variant-numeric:tabular-nums;color:var(--muted);display:grid;gap:6px}
+footer .legal{grid-column:1/-1;font-size:var(--t8);color:var(--muted);max-width:80ch;margin-top:16px;line-height:1.6;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media (max-width:900px){.faqwrap .c-5,.faqwrap .c-6r{grid-column:1/-1}.cta{grid-template-columns:1fr}footer{grid-template-columns:1fr 1fr}}
+</style>
+<section id="faq"><div class="grid">
+  <div class="c-12 idx">08 Questions owners ask</div>
+  <div class="c-12 grid faqwrap" style="width:100%">
+    <div class="c-5 rv">
+      <p class="intro">We don't sell on the first call. <b>We audit your patient list and tell you what's recoverable, even if the answer is "not enough to hire us."</b></p>
+      <div class="qcycle" id="qcycle" aria-hidden="true"><span>"How many patients did we lose last month?"</span><span>"Who actually owns our refill rate?"</span><span>"What happens when a patient has a question at 9pm?"</span><span>"Is this safe for my clinic?"</span></div>
+      <a class="btn" href="#book" style="margin-top:28px">Book a free retention audit <span class="ar" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="c-6r rv">
+      <details open><summary>Is this safe for my clinic?</summary><p>Our team works under your clinic's name, inside your protocols. They coach, educate, check in and flag concerns. Dosing and prescribing stay with your providers, and urgent issues go to them the same day. Scripts, escalations and call reviews are signed off by a US-licensed RN.</p></details>
+      <details><summary>Will my patients know you're outside the clinic?</summary><p>No. Our nurses and support staff introduce themselves as part of your care team.</p></details>
+      <details><summary>Where do you work?</summary><p>Clinics in the United States and Australia. Clinical oversight is by a US-licensed RN. The cadence runs inside your protocols and your existing EHR, CRM and messaging tools.</p></details>
+      <details><summary>Is this for us?</summary><p>Yes if you run a GLP-1, peptide or aesthetic program with 100 or more active patients, or memberships and repeat treatments worth keeping. Not yet if you're still building your first patient base, or you're looking for new-patient lead generation. We keep patients, we don't find them.</p></details>
+      <details><summary>How fast can we start, and what's the commitment?</summary><p>Audit first, no commitment. Then a 30-day pilot with a fixed patient group. Then a retention department sized to your patient count, month to month. We onboard a limited number of clinics each quarter so every one gets our clinical lead's attention.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="book">
+  <div class="panel cta rv">
+    <div><div class="k">For med spa owners and medical directors</div><h2 class="sl">Find out how many patients you're losing between visits.</h2><p>We review your patient list, flag lapsed and at-risk patients, and show you how many could be brought back. 30 minutes, no obligation.</p><div class="num">By your numbers above, that's about <b id="ctaVal">$64,800</b> a month at risk right now.</div></div>
+    <a class="btn" href="#book">Book a free retention audit <span class="ar" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <footer>
+    <div><div class="logo">Between Visits</div><p style="color:var(--muted);margin-top:10px;max-width:30ch;line-height:1.5">Nurse-led retention departments for GLP-1, peptide and aesthetic clinics.</p></div>
+    <ul><li><a href="#cost">The cost</a></li><li><a href="#why">Why they leave</a></li><li><a href="#method">What we do</a></li><li><a href="#proof">Proof</a></li><li><a href="#start">How to start</a></li></ul>
+    <ul><li><a href="#faq">Questions</a></li><li><a href="#book">Book an audit</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
+    <div class="clock"><span>Manila <b id="tMNL"></b></span><span>Los Angeles <b id="tLAX"></b></span><span>Sydney <b id="tSYD"></b></span></div>
+    <p class="legal"><span>&copy; 2026 Between Visits. Clinical lead: Karen Grace Genon, RN. Operations: Arvin De Las Alas. Our team coaches, educates and checks in within your clinic's protocols. Dosing and prescribing stay with your providers. No weight-loss outcomes or retention percentages are guaranteed.</span><span>Last updated December 2026</span></p>
+  </footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pre = document.getElementById('pre');
+  var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch(e){}
+
+  /* Clocks */
+  function clock(id, tz){ var el = document.getElementById(id); function tick(){ el.textContent = new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}).format(new Date()); } tick(); setInterval(tick, 30000); }
+  clock('tMNL','Asia/Manila'); clock('tLAX','America/Los_Angeles'); clock('tSYD','Australia/Sydney');
+
+  /* Calculator with count-up */
+  function fmt(n, money){ var s = Math.round(n).toLocaleString('en-US'); return money ? '$'+s : s; }
+  var cur = {o1:162,o2:64800,o3:144000};
+  function setNum(id, val, money){
+    var el = document.getElementById(id);
+    if (!window.gsap || reduce) { el.textContent = fmt(val, money); cur[id]=val; return; }
+    var o = {v:cur[id]}; gsap.to(o, {v:val, duration:0.6, ease:'power2.out', onUpdate:function(){ el.textContent = fmt(o.v, money); }}); cur[id]=val;
+  }
+  function calc(){
+    var p = +document.getElementById('pts').value || 0;
+    var pr = +document.getElementById('price').value || 0;
+    var r = (+document.getElementById('rate').value || 0) / 100;
+    setNum('o1', p*r, false); setNum('o2', p*r*pr, true); setNum('o3', p*0.10*pr*12, true);
+    document.getElementById('ctaVal').textContent = fmt(p*r*pr, true);
+  }
+  ['pts','price','rate'].forEach(function(id){ document.getElementById(id).addEventListener('input', calc); });
+
+  /* Statement: character fill */
+  var st = document.getElementById('stmt');
+  st.innerHTML = st.textContent.trim().split(' ').map(function(w){ return '<span class="wd">'+w.split('').map(function(c){ return '<span class="w">'+c+'</span>'; }).join('')+'</span>'; }).join(' ');
+  var words = st.querySelectorAll('.w');
+
+  /* Theme toggle */
+  var root = document.documentElement; try { if (localStorage.getItem('theme')==='dark') root.setAttribute('data-theme','dark'); } catch(e){}
+  document.getElementById('tgl').addEventListener('click', function(){ var d = root.getAttribute('data-theme')==='dark'; if (d) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','dark'); try{ localStorage.setItem('theme', d?'light':'dark'); }catch(e){} });
+
+  /* Line splitter for .sl headings that aren't pre-split */
+  function splitLines(el){
+    if (el.querySelector('.ln')) return;
+    var text = el.textContent.trim().split(' ');
+    el.innerHTML = text.map(function(w){ return '<span class="wd">'+w+'</span>'; }).join(' ');
+    var wds = [].slice.call(el.querySelectorAll('.wd')), lines = [], top = null, curL = [];
+    wds.forEach(function(w){ if (top !== null && w.offsetTop !== top) { lines.push(curL); curL = []; } top = w.offsetTop; curL.push(w.textContent); });
+    if (curL.length) lines.push(curL);
+    el.innerHTML = lines.map(function(l){ return '<span class="ln">'+l.join(' ')+'</span>'; }).join('');
+  }
+
+  if (!window.gsap || reduce) {
+    pre.remove(); words.forEach(function(w){ w.classList.add('on'); });
+    document.getElementById('nav').style.opacity = 1;
+    document.querySelectorAll('.tl .node').forEach(function(n){ n.style.transform='none'; }); document.querySelectorAll('.tl .path,.spark').forEach(function(n){ n.style.strokeDashoffset=0; }); document.querySelectorAll('.cov .fg').forEach(function(c){ c.style.strokeDashoffset=1-parseFloat(c.getAttribute('data-v')); }); document.querySelectorAll('[data-count]').forEach(function(el){ var t=el.getAttribute('data-count'); el.textContent=(el.hasAttribute('data-money')?'$':'')+(+t).toLocaleString('en-US')+(el.getAttribute('data-suffix')||'')+(el.getAttribute('data-plus')||''); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Smooth scroll */
+  var lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({lerp:0.09, smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    /* Skew headlines with scroll velocity, like Play */
+    var skewEls = document.querySelectorAll('.h2, .stmt, .hero h1');
+    var skewTo = gsap.quickTo(skewEls, 'skewY', {duration:0.5, ease:'power3.out'});
+    lenis.on('scroll', function(e){ var v = Math.max(-6, Math.min(6, e.velocity * 0.12)); skewTo(v); });
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var id = a.getAttribute('href'); if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, {offset:-8}); } }); });
+  }
+
+  document.querySelectorAll('.sl').forEach(splitLines);
+
+  /* Progress bar + nav state */
+  gsap.to('#progress', {scaleX:1, ease:'none', scrollTrigger:{trigger:document.body, start:'top top', end:'bottom bottom', scrub:true}});
+  var nav = document.getElementById('nav');
+  ScrollTrigger.create({trigger:'#top', start:'bottom 80px', onEnter:function(){ nav.classList.add('on'); }, onLeaveBack:function(){ nav.classList.remove('on'); }});
+  var navLinks = nav.querySelectorAll('.links a');
+  navLinks.forEach(function(a){ var id = a.getAttribute('href'); ScrollTrigger.create({trigger:id, start:'top 50%', end:'bottom 50%', onToggle:function(s){ a.classList.toggle('act', s.isActive); }}); });
+
+  /* Intro */
+  var media = document.querySelector('.hero .media');
+  var heroH = document.getElementById('heroH'), heroS = document.getElementById('heroS');
+  function heroIn(delay){
+    gsap.to(heroH.querySelectorAll('.ln'), {y:0, duration:1.1, ease:'power4.out', stagger:0.09, delay:delay});
+    gsap.fromTo(heroS, {opacity:0, y:14}, {opacity:1, y:0, duration:0.9, ease:'power2.out', delay:delay+0.35});
+    gsap.fromTo('.hero .top', {opacity:0}, {opacity:1, duration:0.8, delay:delay+0.4});
+    gsap.to(nav, {opacity:1, duration:0.8, delay:delay+0.5});
+  }
+  if (seen) { pre.remove(); heroIn(0.1); }
+  else {
+    window.scrollTo(0,0);
+    var n = {v:0}, preN = document.getElementById('preN');
+    gsap.timeline({onComplete:function(){ pre.remove(); try{ sessionStorage.setItem('introSeen','1'); }catch(e){} }})
+      .to(n, {v:100, duration:1.6, ease:'power2.inOut', onUpdate:function(){ preN.textContent = Math.round(n.v)+'%'; }}, 0)
+      .to('#preBar', {scaleX:1, duration:1.6, ease:'power2.inOut'}, 0)
+      .to('#pre .cnt', {opacity:0, y:-20, duration:0.5, ease:'power2.in'}, 1.7)
+      .to('#pre', {yPercent:-100, duration:1.0, ease:'power4.inOut'}, 1.9)
+      .add(function(){ heroIn(0.1); }, 2.1);
+  }
+  gsap.to(media, {y:'8%', ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom top', scrub:true}});
+
+  /* Section headline line reveals */
+  document.querySelectorAll('.sl').forEach(function(el){
+    if (el === heroH || el.closest('#pre')) return;
+    gsap.to(el.querySelectorAll('.ln'), {y:0, duration:1.0, ease:'power4.out', stagger:0.08, scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+  /* Statement words */
+  ScrollTrigger.create({trigger:'#stmt', start:'top 80%', end:'bottom 45%', scrub:true,
+    onUpdate:function(self){ var k = Math.round(self.progress * words.length); words.forEach(function(w,i){ w.classList.toggle('on', i < k); }); }});
+  /* Generic reveals: opacity + y only */
+  gsap.utils.toArray('.rv').forEach(function(el){
+    gsap.fromTo(el, {opacity:0, y:24}, {opacity:1, y:0, duration:0.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%', once:true}});
+  });
+  /* Image clip reveals */
+  gsap.utils.toArray('.clip').forEach(function(el){
+    gsap.to(el, {clipPath:'inset(0% 0 0 0)', duration:1.2, ease:'power4.out', scrollTrigger:{trigger:el, start:'top 85%', once:true}});
+  });
+  /* Calculator count-up on first view */
+  ScrollTrigger.create({trigger:'#cost', start:'top 75%', once:true, onEnter:function(){ cur = {o1:0,o2:0,o3:0}; calc(); }});
+  /* Counters */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseFloat(el.getAttribute('data-count')), suf = el.getAttribute('data-suffix')||'', plus = el.getAttribute('data-plus')||'', isInt = el.hasAttribute('data-int'), money = el.hasAttribute('data-money'); var o = {v:0};
+    ScrollTrigger.create({trigger:el, start:'top 88%', once:true, onEnter:function(){ gsap.to(o, {v:target, duration:1.4, ease:'power3.out', onUpdate:function(){ var v = isInt ? Math.round(o.v).toLocaleString('en-US') : o.v.toFixed(1); el.textContent = (money?'$':'') + v + suf + plus; }}); }});
+  });
+  /* Cadence timeline: draw the path, pop the nodes, pulse rings */
+  var tl = document.getElementById('tl');
+  if (tl) ScrollTrigger.create({trigger:tl, start:'top 80%', once:true, onEnter:function(){
+    gsap.to(tl.querySelector('.path'), {strokeDashoffset:0, duration:2.2, ease:'power2.inOut'});
+    tl.querySelectorAll('.pt').forEach(function(g,i){
+      gsap.to(g.querySelector('.node'), {scale:1, duration:0.5, ease:'back.out(2)', delay:0.4+i*0.42});
+      gsap.fromTo(g.querySelector('.pulse'), {scale:0.4, opacity:0.8}, {scale:1.6, opacity:0, duration:1.4, ease:'power2.out', delay:0.5+i*0.42, repeat:-1, repeatDelay:3});
+      gsap.fromTo(g.querySelectorAll('text'), {opacity:0, y:6}, {opacity:1, y:0, duration:0.6, delay:0.55+i*0.42});
+      gsap.to(g.querySelector('.node'), {y:-4, duration:2+i*0.3, ease:'sine.inOut', yoyo:true, repeat:-1, delay:1.2+i*0.42});
+    });
+  }});
+  /* Coverage rings */
+  var cov = document.getElementById('cov');
+  if (cov) ScrollTrigger.create({trigger:cov, start:'top 80%', once:true, onEnter:function(){
+    cov.querySelectorAll('.fg').forEach(function(c,i){ var v = parseFloat(c.getAttribute('data-v')); gsap.to(c, {strokeDashoffset:1-v, duration:1.1, ease:'power3.out', delay:0.05*i}); });
+  }});
+  /* Proof bars and sparkline */
+  document.querySelectorAll('.grow').forEach(function(r){
+    var h = +r.getAttribute('data-h'), y = +r.getAttribute('y');
+    gsap.set(r, {attr:{height:0, y:y+h}});
+    ScrollTrigger.create({trigger:r, start:'top 88%', once:true, onEnter:function(){ gsap.to(r, {attr:{height:h, y:y}, duration:1.2, ease:'power3.out', delay:0.2}); }});
+  });
+  document.querySelectorAll('.spark').forEach(function(pth){ ScrollTrigger.create({trigger:pth, start:'top 88%', once:true, onEnter:function(){ gsap.to(pth, {strokeDashoffset:0, duration:1.8, ease:'power2.inOut'}); }}); });
+  /* Staircase rises in order; audit mini bars fill */
+  var stairs = document.getElementById('stairs');
+  if (stairs) { gsap.set(stairs.querySelectorAll('.step'), {scaleY:0.6, opacity:0, transformOrigin:'bottom'}); ScrollTrigger.create({trigger:stairs, start:'top 82%', once:true, onEnter:function(){ gsap.to(stairs.querySelectorAll('.step'), {scaleY:1, opacity:1, duration:0.9, ease:'power3.out', stagger:0.15}); }}); }
+  document.querySelectorAll('.mini i').forEach(function(i){ ScrollTrigger.create({trigger:i, start:'top 92%', once:true, onEnter:function(){ gsap.to(i, {width:i.getAttribute('data-w')+'%', duration:1.2, ease:'power3.out', delay:0.3}); }}); });
+  /* Question cycle */
+  var qs = document.querySelectorAll('#qcycle span'); if (qs.length) { var qi = 0; gsap.set(qs[0], {opacity:1}); setInterval(function(){ var prev = qs[qi]; qi = (qi+1)%qs.length; gsap.to(prev, {opacity:0, y:-8, duration:0.6, ease:'power2.in'}); gsap.fromTo(qs[qi], {opacity:0, y:8}, {opacity:1, y:0, duration:0.8, ease:'power2.out', delay:0.5}); }, 3600); }
+
+  /* Magnetic buttons, desktop only */
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('mousemove', function(e){ var r = b.getBoundingClientRect(); gsap.to(b, {x:(e.clientX - r.left - r.width/2)*0.18, y:(e.clientY - r.top - r.height/2)*0.25, duration:0.4, ease:'power2.out'}); });
+      b.addEventListener('mouseleave', function(){ gsap.to(b, {x:0, y:0, duration:0.6, ease:'elastic.out(1,0.5)'}); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
