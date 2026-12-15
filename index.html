@@ -105,7 +105,7 @@ html[data-theme="dark"] #nav .tgl span{transform:translateX(18px)}
 #top{padding:16px 16px 0}
 .hero{position:relative;height:calc(100vh - 32px);min-height:640px;max-height:1000px;border-radius:var(--r-media);overflow:hidden;background:var(--dark);color:#fff}
 .hero .media{position:absolute;inset:-4%}
-.hero .media img{width:100%;height:100%;object-fit:cover;object-position:72% 18%;animation:drift 28s ease-in-out infinite alternate}
+.hero .media img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;animation:drift 28s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.35) 0%,rgba(17,17,17,0) 26%,rgba(17,17,17,0) 48%,rgba(17,17,17,.82) 100%),linear-gradient(90deg,rgba(17,17,17,.5) 0%,rgba(17,17,17,0) 60%)}
 .hero .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 32px;font-size:var(--t8);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75);z-index:3;font-variant-numeric:tabular-nums}
@@ -184,14 +184,14 @@ html[data-theme="dark"] #nav .tgl span{transform:translateX(18px)}
 .num b{font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
 .num span{font-size:var(--t7);color:var(--muted);line-height:1.45}
 .num a{color:var(--muted);font-size:var(--t8)}
-.video{position:relative;border-radius:var(--r-media);overflow:hidden;background:#222;aspect-ratio:4/5;display:grid;place-items:center;color:#fff;text-align:center}
+.video{position:relative;border-radius:var(--r-media);overflow:hidden;background:#222;height:100%;min-height:440px;display:grid;place-items:center;color:#fff;text-align:center}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:.85}
 .video .play{position:relative;z-index:1;display:grid;gap:12px;justify-items:center;padding:24px}
 .video .btnp{width:76px;height:76px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);display:grid;place-items:center;font-size:24px;transition:transform .3s}
 .video:hover .btnp{transform:scale(1.06)}
 .video b{font-weight:500;font-size:var(--t5)}
 .video span{font-size:var(--t7);color:rgba(255,255,255,.65)}
-@media (max-width:900px){.why .c-6,.why .c-5r{grid-column:1/-1}.video{aspect-ratio:4/4;margin-top:24px}}
+@media (max-width:900px){.why .c-6,.why .c-5r{grid-column:1/-1}.video{height:auto;aspect-ratio:1/1;margin-top:24px}}
 </style>
 <section id="why"><div class="grid">
   <div class="c-12 idx">03 Why they leave</div>
