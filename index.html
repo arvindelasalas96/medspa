@@ -245,6 +245,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
 .book .act{grid-column:9/13;align-self:end;justify-self:end}
 .calbox{grid-column:1/-1;margin-top:var(--space-2xl);background:var(--cream);color:var(--ink);min-height:40rem;padding:var(--space-s)}
 .calbox .fallback{padding:var(--space-l);font-size:var(--step--1);color:var(--muted)}
+.calbox:has(iframe) .fallback{display:none}
 @media (max-width:900px){.book h2,.book .side,.book .act{grid-column:1/-1}.book .act{justify-self:start;margin-top:var(--space-l)}}
 
 /* Footer */
@@ -570,7 +571,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
     var lines=[], top=null, cur=[];
     [].forEach.call(el.querySelectorAll('.wd'), function(w){ if(top!==null && Math.abs(w.offsetTop-top)>4){ lines.push(cur); cur=[]; } top=w.offsetTop; cur.push(w.textContent); });
     if (cur.length) lines.push(cur);
-    el.innerHTML = lines.map(function(l){ return '<span class="ln">'+l.join(' ')+'</span>'; }).join('');
+    el.innerHTML = lines.map(function(l){ return '<span class="ln">'+l.join(' ')+'</span>'; }).join(' ');
   }
   var heroH = document.querySelector('.hero h1'); heroH.classList.add('rise');
 
