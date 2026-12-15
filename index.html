@@ -7,7 +7,13 @@
 <meta name="claude:search" content="One-page site for Aftercare Partners, a nurse-led patient retention department for med spas and GLP-1 weight-loss clinics in the US and Australia. Eight numbered screens: a rounded photo hero, a retention revenue calculator, why patients leave with a video, the Between-Visits Cadence, a comparison with in-house staff, proof, three ways to start, FAQ and a booking call to action. White, charcoal, slate accent, line-by-line text reveals, smooth scroll.">
 <meta property="og:title" content="Aftercare Partners. Your patients don't quit at the appointment. They quit between them.">
 <meta property="og:description" content="A nurse-led retention department for GLP-1, peptide and aesthetic clinics. Free retention audit.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141518'/%3E%3Ccircle cx='11' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='21' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta property="og:image" content="https://medspa-kae.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -76,7 +82,7 @@ html.hero-in #nav{opacity:1}html.hero-in .hero .top,html.hero-in #heroS{opacity:
 <style>
 #nav{position:fixed;transition:opacity .8s ease .3s;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;transition:background .3s,color .3s,border-color .3s,transform .3s;opacity:0}
 #nav.on{background:var(--bg);color:var(--ink);border-color:var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.08)}
-#nav .logo{font-weight:600;letter-spacing:-0.02em;font-size:var(--t6);text-decoration:none;margin-right:12px;white-space:nowrap}
+#nav .logo{font-weight:600;letter-spacing:-0.02em;font-size:var(--t6);text-decoration:none;margin-right:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}.mk{width:1.1em;height:1.1em;flex:none}footer .logo{display:inline-flex;align-items:center;gap:10px}
 #nav .links{display:flex;gap:2px}
 #nav .links a{text-decoration:none;font-size:var(--t7);padding:9px 12px;border-radius:999px;opacity:.75;transition:opacity .2s,background .2s}
 #nav .links a:hover,#nav .links a.act{opacity:1;background:rgba(127,127,127,.15)}
@@ -91,7 +97,7 @@ html[data-theme="dark"] #nav .tgl span{transform:translateX(18px)}
 #mbar .btn{width:100%;justify-content:center;box-sizing:border-box;padding:18px}
 @media (max-width:900px){#mbar{display:block}}
 </style>
-<div id="nav"><a class="logo" href="#top">Aftercare Partners</a><div class="links"><a href="#cost">Cost</a><a href="#why">Why</a><a href="#method">Method</a><a href="#compare">Compare</a><a href="#proof">Proof</a><a href="#start">Start</a><a href="#faq">FAQ</a></div><button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode"><span></span></button><a class="btn light" href="https://cal.com/aftercarepartners/free-retention-audit" target="_blank" rel="noopener">Book an audit</a></div>
+<div id="nav"><a class="logo" href="#top"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 90 L50 22 L84 90" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="50" cy="70" r="9" fill="var(--accent)"/></svg>Aftercare Partners</a><div class="links"><a href="#cost">Cost</a><a href="#why">Why</a><a href="#method">Method</a><a href="#compare">Compare</a><a href="#proof">Proof</a><a href="#start">Start</a><a href="#faq">FAQ</a></div><button class="tgl" id="tgl" type="button" aria-label="Toggle dark mode"><span></span></button><a class="btn light" href="https://cal.com/aftercarepartners/free-retention-audit" target="_blank" rel="noopener">Book an audit</a></div>
 <div id="mbar"><a class="btn" href="https://cal.com/aftercarepartners/free-retention-audit" target="_blank" rel="noopener">Book a free retention audit</a></div>
 
 <!-- 01 HERO -->
@@ -508,7 +514,7 @@ footer .legal{grid-column:1/-1;font-size:var(--t8);color:var(--muted);max-width:
     <div id="cal-inline" style="width:100%;min-height:620px;overflow:auto"></div>
   </div>
   <footer>
-    <div><div class="logo">Aftercare Partners</div><p style="color:var(--muted);margin-top:10px;max-width:30ch;line-height:1.5">Nurse-led retention departments for GLP-1 programs, peptide and aesthetic clinics.</p></div>
+    <div><div class="logo"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 90 L50 22 L84 90" fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="50" cy="70" r="9" fill="var(--accent)"/></svg>Aftercare Partners</div><p style="color:var(--muted);margin-top:10px;max-width:30ch;line-height:1.5">Nurse-led retention departments for GLP-1 programs, peptide and aesthetic clinics.</p></div>
     <ul><li><a href="#cost">The cost</a></li><li><a href="#why">Why they leave</a></li><li><a href="#method">What we do</a></li><li><a href="#proof">Proof</a></li><li><a href="#start">How to start</a></li></ul>
     <ul><li><a href="#faq">Questions</a></li><li><a href="https://cal.com/aftercarepartners/free-retention-audit" target="_blank" rel="noopener">Book an audit</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
     <div class="clock"><span>Manila <b id="tMNL"></b></span><span>Los Angeles <b id="tLAX"></b></span><span>Sydney <b id="tSYD"></b></span></div>
