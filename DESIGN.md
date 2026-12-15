@@ -8,7 +8,8 @@ Clinical luxury. A nurse-led partner a clinic owner can trust with their patient
 ## Color (roles are fixed)
 | Token | Hex | Role |
 |---|---|---|
-| cream | #F6EFEA | Page ground |
+| white | #FFFFFF | Bands that alternate with cream: the calculator and coverage sections, the start section |
+| cream | #F6EFEA | Page ground, and the calculator panel inside a white band |
 | panel | #EFE3DE | The one highlighted column, photo grounds |
 | paper | #FBF7F4 | The sample audit sheet only |
 | ink | #4A2328 | Text, buttons, the booking section ground |
@@ -16,7 +17,9 @@ Clinical luxury. A nurse-led partner a clinic owner can trust with their patient
 | blush | #C9A9A6 | "Before" bars in charts |
 | muted | #6E5358 | Secondary text (6.1:1 on cream, passes AA) |
 
-Never: orange, black, pure white, gradients, glass, drop shadows.
+Band rhythm, top to bottom: cream hero, bordeaux marquee, white calculator, cream why, bordeaux method, white coverage, cream proof, white start, cream FAQ, bordeaux booking.
+
+Never: orange, black, gradients, glass. One soft shadow is allowed, on the calculator panel, because it is the one object you play with.
 
 ## Type
 Two families, self-hosted, subset to Latin (125 KB total):
@@ -35,15 +38,24 @@ One fluid scale: `--space-2xs` to `--space-4xl`. Sections use `--space-3xl` top 
 12-column grid, max 1360px, gutter `--space-m`. Headings and their lede sit side by side (cols 1 to 7 and 8 to 12) so no quadrant is empty. Structure comes from 1px rules, not boxes.
 
 ## Components
-- Cards only where you interact or where the thing is an object: the calculator inputs (underline fields), FAQ, the booking calendar, the sample audit sheet.
+- Cards only where you interact or where the thing is an object: the calculator panel, FAQ, the booking calendar, the sample audit sheet.
 - Buttons: 3px radius, ink, hover to wine. Secondary actions are underlined text links. No arrows.
 - Section numbers only where the content is a real sequence (the three steps).
 
-## Motion
-One moment: the cadence line draws itself when it scrolls into view. Nothing else animates, nothing loops, no counters, no hover lifts. Respects reduced motion.
+## Motion and interaction
+The page should feel alive when you touch it, never busy when you don't.
+- Hero: headline lines rise in on load, the photo settles from a slight zoom, the lede and buttons follow.
+- Headlines rise in line by line as they scroll into view. Blocks fade up.
+- The calculator uses drag sliders with large thumbs; the results roll to their new values and a meter shows stop versus stay.
+- Numbers count up once when seen (stats, proof, coverage totals, the sample audit).
+- Coverage rings fill in sequence; hovering a row lights the whole row.
+- The cadence line draws itself, the points pop in, and the save-call point pulses.
+- Proof bars grow from the left. Kae's portrait reveals upward.
+- A marquee under the hero lists who we serve; it pauses on hover.
+Everything honours reduced motion. No bouncing buttons, no rotating quotes, no scroll-jacking.
 
 ## Banned (the slop list)
-Eyebrow labels with rules, "01 / 02" section numbering, "US · AU" meta strings, ghost numerals, glass or pill nav, dark-mode toggle, count-up stats, floating or bouncing buttons, rotating quotes, fake video players, icon-plus-title feature triplets, cards inside cards, uniform section padding, em dashes.
+Eyebrow labels with rules, "01 / 02" section numbering, "US · AU" meta strings, ghost numerals, glass or pill nav, dark-mode toggle, floating or bouncing buttons, rotating quotes, fake video players, icon-plus-title feature triplets, cards inside cards, uniform section padding, em dashes.
 
 ## Photography
 Real people only. Kae's portraits are cut out onto the panel color. The hero is a placeholder until Kae's shoot (window light, plain cream wall, burgundy or neutral scrubs, three setups). A photo is never captioned as someone it isn't.
