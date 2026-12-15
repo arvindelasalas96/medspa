@@ -39,26 +39,31 @@ One fluid scale: `--space-2xs` to `--space-4xl`. Sections use `--space-3xl` top 
 
 ## Components
 - Cards only where you interact or where the thing is an object: the calculator panel, FAQ, the booking calendar, the sample audit sheet.
-- Buttons: 3px radius, ink, hover to wine. Secondary actions are underlined text links. No arrows.
+- Header: a small rounded pill floating at the top, frosted white. Mark, name, three links, Book an audit. After a little scroll it narrows and the name tucks away; the current section's link gets a soft pill. On mobile: mark, name, Book, and a menu button that drops a sheet.
+- Buttons: full pill, ink, hover lifts 3px with a soft shadow and turns wine. The primary hero button carries a small arrow that nudges on hover. Secondary actions are underlined text links.
 - Section numbers only where the content is a real sequence (the three steps).
 
 ## Motion and interaction
 The page should feel alive when you touch it, never busy when you don't.
-- Hero: headline lines rise in on load, the photo settles from a slight zoom, the lede and buttons follow.
+- Smooth scroll (Lenis, lerp 0.12) with GSAP ScrollTrigger for everything tied to scroll. Both self-hosted in /js.
+- Hero: the header drops in, headline lines rise, the photo settles from a slight zoom, two status chips pop in and float. The photo drifts slower than the page.
+- The "why" statement fills word by word as you scroll, and empties if you scroll back.
+- The three steps: each top line fills as you read down; the number lights when reached.
 - Headlines rise in line by line as they scroll into view. Blocks fade up.
 - The calculator uses drag sliders with large thumbs; the results roll to their new values and a meter shows stop versus stay.
 - Numbers count up once when seen (stats, proof, coverage totals, the sample audit).
 - Coverage rings fill in sequence; hovering a row lights the whole row.
 - The cadence line draws itself, the points pop in, and the save-call point pulses.
 - Proof bars grow from the left. Kae's portrait reveals upward.
-- A marquee under the hero lists who we serve; it pauses on hover.
-Everything honours reduced motion. No bouncing buttons, no rotating quotes, no scroll-jacking.
+- A marquee under the hero lists who we serve; it pauses on hover and leans with scroll speed.
+- Easing: cubic-bezier(.22,1,.36,1) for UI, (.16,1,.3,1) for reveals.
+Everything honours reduced motion: no smooth scroll, no scrubbing, everything shown filled. No rotating quotes, no scroll-jacking.
 
 ## Banned (the slop list)
-Eyebrow labels with rules, "01 / 02" section numbering, "US · AU" meta strings, ghost numerals, glass or pill nav, dark-mode toggle, floating or bouncing buttons, rotating quotes, fake video players, icon-plus-title feature triplets, cards inside cards, uniform section padding, em dashes.
+Eyebrow labels with rules, "01 / 02" section numbering, "US · AU" meta strings, ghost numerals, full-width bar nav, dark-mode toggle, bouncing buttons, rotating quotes, fake video players, icon-plus-title feature triplets, cards inside cards, uniform section padding, em dashes.
 
 ## Photography
-Real people only. Kae's portraits are cut out onto the panel color. The hero is a placeholder until Kae's shoot (window light, plain cream wall, burgundy or neutral scrubs, three setups). A photo is never captioned as someone it isn't.
+Real people only. Kae appears as "Nurse Kae" everywhere public, never her full name (her request, Dec 16). Her portraits are cut out onto the panel color. The hero is a placeholder until Kae's shoot (window light, plain cream wall, burgundy or neutral scrubs, three setups). A photo is never captioned as someone it isn't.
 
 ## Performance budget
-Lighthouse 100 across performance, accessibility, best practices and SEO, on mobile and desktop. AVIF first, then WebP, then JPEG. Hero image has `fetchpriority="high"`. Fonts preloaded. The Cal.com embed loads only when the booking section is near. Long cache for fonts and images (`_headers`).
+Lighthouse 95+ on performance and accessibility (the scroll-fill statement starts faint by design), 100 on best practices and SEO, mobile and desktop. AVIF first, then WebP, then JPEG. Hero image has `fetchpriority="high"`. Fonts preloaded. The Cal.com embed loads only when the booking section is near. Long cache for fonts and images (`_headers`).

@@ -45,9 +45,11 @@
   --space-3xl:clamp(5rem,4.292rem + 3.148vw,7.125rem);
   --space-4xl:clamp(6rem,4.667rem + 5.926vw,10rem);
   --wrap:1360px; --gutter:var(--space-m);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5rem}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:6.5rem}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:var(--step-0);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern"}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -69,32 +71,74 @@ section{padding-block:var(--space-3xl)}
 :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 
 /* Buttons and links */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6em;background:var(--ink);color:var(--cream);text-decoration:none;font:500 var(--step-0)/1 var(--sans);border-radius:3px;border:1px solid var(--ink);transition:background-color .2s,color .2s;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3.25rem;padding:0 1.7em;background:var(--ink);color:var(--cream);text-decoration:none;font:500 var(--step-0)/1 var(--sans);border-radius:999px;border:1px solid var(--ink);transition:background-color .25s,color .25s,transform .3s var(--ease),box-shadow .3s var(--ease);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px rgba(74,35,40,.55),0 6px 12px -6px rgba(74,35,40,.25)}}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.1s}
+.btn .ar{display:inline-block;transition:transform .3s var(--ease)}.btn:hover .ar{transform:translateX(3px)}
 .btn:hover{background:var(--wine);border-color:var(--wine)}
 .btn.inv{background:var(--cream);color:var(--ink);border-color:var(--cream)}.btn.inv:hover{background:transparent;color:var(--cream)}
 .tlink{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:var(--rule-strong);transition:text-decoration-color .2s}
 .tlink:hover{text-decoration-color:currentColor}
 
-/* Header */
-.hd{position:sticky;top:0;z-index:20;background:var(--cream);transition:box-shadow .3s}
-.hd.on{box-shadow:0 1px 0 var(--rule)}
-.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:4.5rem;gap:var(--space-m)}
-.brand{display:inline-flex;align-items:center;gap:.55em;text-decoration:none;font-family:var(--serif);font-size:1.375rem;letter-spacing:-0.01em}
-.brand svg{width:1.6em;height:1.6em}
-.nav{display:flex;align-items:center;gap:var(--space-l)}
-.nav a:not(.btn){text-decoration:none;font-size:var(--step--1);font-weight:500;color:var(--muted);transition:color .2s}
-.nav a:not(.btn):hover{color:var(--ink)}
-.nav .btn{min-height:2.6rem;font-size:var(--step--1);padding:0 1.2em}
-@media (max-width:760px){.nav a:not(.btn){display:none}}
+/* Header: small floating pill, compacts on scroll */
+.hd{position:fixed;top:16px;left:0;right:0;z-index:40;pointer-events:none}
+.pill{pointer-events:auto;width:min(var(--hw,64rem),100% - 32px);height:60px;margin-inline:auto;padding:0 8px 0 16px;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;border-radius:999px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 12px 32px -16px rgba(74,35,40,.32),0 2px 6px -3px rgba(74,35,40,.1);transition:width .6s var(--ease),transform .6s var(--ease),opacity .6s ease;transform:translateY(-140%);opacity:0}
+.loaded .pill{transform:none;opacity:1}
+.hd.on .pill{width:min(var(--hwc,40rem),100% - 32px)}
+.brand{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;font-family:var(--serif);font-size:1.3rem;letter-spacing:-0.01em;min-height:44px;color:var(--ink)}
+.brand svg{width:1.55em;height:1.55em;flex:none;transition:transform .6s var(--ease)}
+.brand:hover svg{transform:rotate(-12deg)}
+.brand .bn{display:block;max-width:8em;overflow:hidden;white-space:nowrap;transition:max-width .6s var(--ease),opacity .4s ease}
+.hd.on .brand .bn{max-width:0;opacity:0}
+.nav{justify-self:center;display:flex;gap:2px;transition:gap .6s var(--ease)}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-size:var(--step--1);font-weight:500;color:var(--muted);white-space:nowrap;isolation:isolate;transition:color .2s}
+.nav a::before{content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:999px;background:transparent;transition:background-color .2s}
+.nav a:hover,.nav a.cur{color:var(--ink)}
+.nav a:hover::before{background:rgba(74,35,40,.08)}
+.nav a.cur::before{background:rgba(74,35,40,.05)}
+.hbtn{min-height:44px!important;padding:0 1.3em!important;font-size:var(--step--1)!important}
+.hbtn .s{display:none}
+.mt{display:none;width:44px;height:44px;border:0;background:none;border-radius:50%;position:relative;cursor:pointer;color:var(--ink)}
+.mt span{position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin-left:-9px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.mt span:first-child{transform:translateY(-4px)}.mt span:last-child{transform:translateY(4px)}
+.mt[aria-expanded="true"] span:first-child{transform:rotate(45deg)}.mt[aria-expanded="true"] span:last-child{transform:rotate(-45deg)}
+.sheet-m{pointer-events:auto;width:calc(100% - 32px);margin:8px auto 0;padding:10px 14px 14px;border-radius:22px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 18px 40px -18px rgba(74,35,40,.35);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top center;transition:opacity .2s ease,transform .35s var(--ease)}
+.sheet-m.open{opacity:1;transform:none}
+.sheet-m a:not(.btn){display:flex;align-items:center;min-height:54px;padding:0 6px;text-decoration:none;font-family:var(--serif);font-size:var(--step-2);letter-spacing:-0.01em}
+.sheet-m a:not(.btn)+a:not(.btn){border-top:1px solid var(--rule)}
+.sheet-m .btn{width:100%;margin-top:10px}
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(74,35,40,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .2s}
+@media (max-width:900px){
+  .pill{grid-template-columns:auto 1fr auto auto;padding:0 6px 0 14px;gap:4px}
+  .nav{display:none}
+  .hbtn{justify-self:end}
+  .hbtn .l{display:none}.hbtn .s{display:inline}
+  .mt{display:block}
+  .hd.on .pill{width:calc(100% - 32px)}
+  .hd.on .brand .bn{max-width:8em;opacity:1}
+}
+@media (min-width:901px){.sheet-m,.scrim{display:none!important}}
 
 /* Hero */
-.hero{padding-block:var(--space-2xl) 0}
+.hero{padding-block:calc(var(--space-2xl) + 4.5rem) 0}
 .hero .grid{align-items:end;border-bottom:1px solid var(--rule)}
 .hero .copy{grid-column:1/8;padding-bottom:var(--space-3xl)}
 .hero h1{max-width:15ch}
 .hero .lede{margin-top:var(--space-l)}
 .hero .act{margin-top:var(--space-xl);display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-m) var(--space-l)}
-.hero figure{grid-column:8/13;margin:0;align-self:end}
+.hero figure{grid-column:8/13;margin:0;align-self:end;position:relative}
+.hero figure picture{display:block;overflow:hidden}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:.7em;padding:.7em 1em .7em .75em;border-radius:16px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 34px -14px rgba(74,35,40,.4),inset 0 0 0 1px rgba(255,255,255,.8);font-size:var(--step--1);line-height:1.25;color:var(--ink);white-space:nowrap;opacity:0;scale:.6;rotate:-3deg}
+.chip b{display:block;font-weight:500}.chip span{color:var(--muted)}
+.chip i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--cream);font-style:normal}
+.chip i svg{width:14px;height:14px}
+.chip.c2{rotate:2deg}.chip.c2 i{background:var(--wine)}
+.c1{left:-14%;top:22%}.c2{right:6%;bottom:16%}
+.loaded .chip{animation:chipin .7s var(--ease) both,float 6s ease-in-out 1.6s infinite alternate}.loaded .c1{animation-delay:1s,1.7s}.loaded .c2{animation-delay:1.25s,2.4s}
+@keyframes chipin{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes float{from{translate:0 0}to{translate:0 -10px}}
+@media (max-width:1100px){.c1{left:4%;top:8%}}
 .hero figure img{width:100%;aspect-ratio:1200/1595;object-fit:cover;object-position:center bottom}
 @media (max-width:900px){.hero .copy,.hero figure{grid-column:1/-1}.hero .copy{padding-bottom:var(--space-xl)}.hero figure img{max-height:62svh;object-position:center top;aspect-ratio:auto}}
 
@@ -182,6 +226,7 @@ section{padding-block:var(--space-3xl)}
 /* Proof */
 .proof figure{grid-column:1/6;margin:0}
 .proof figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.proof figure picture{overflow:hidden}
 .proof figcaption{margin-top:var(--space-s);display:grid;gap:2px}
 .proof figcaption b{font-weight:500}
 .proof figcaption span{font-size:var(--step--1);color:var(--muted)}
@@ -269,11 +314,21 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
 .rise .ln:nth-child(2){transition-delay:.08s}.rise .ln:nth-child(3){transition-delay:.16s}.rise .ln:nth-child(4){transition-delay:.24s}.rise .ln:nth-child(5){transition-delay:.32s}
 .rise.in .ln{transform:none}
 .fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}.fade.in{opacity:1;transform:none}
-.hero figure img{transform:scale(1.06);opacity:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity 1s ease}
-.loaded .hero figure img{transform:none;opacity:1}
+.hero figure picture{transform:scale(1.06);opacity:0;transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity 1s ease}
+.loaded .hero figure picture{transform:none;opacity:1}
 .hero .lede,.hero .act{opacity:0;transform:translateY(14px);transition:opacity .9s ease .5s,transform 1s cubic-bezier(.16,1,.3,1) .5s}
 .loaded .hero .lede,.loaded .hero .act{opacity:1;transform:none}.loaded .hero .act{transition-delay:.65s}
 .clipin picture{display:block;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1)}.clipin.in picture{clip-path:inset(0 0 0 0)}
+
+/* Scroll-scrubbed word fill */
+[data-karaoke] .kw{opacity:.2;transition:none}
+.no-gsap [data-karaoke] .kw{opacity:1}
+/* Steps fill as you scroll */
+.steps li{position:relative;border-top-color:var(--rule)!important}
+.steps .fl{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:0 50%}
+.no-gsap .steps .fl{transform:none}
+.steps .n{transition:color .4s}.steps li:not(.on) .n{color:var(--muted)}
+.no-gsap .steps li .n{color:var(--wine)}
 
 /* Marquee of who we serve */
 .marq{background:var(--ink);color:var(--cream);overflow:hidden;padding-block:var(--space-m);border:0}
@@ -316,7 +371,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
 .ring .fg{transition:stroke-dasharray 1.2s cubic-bezier(.16,1,.3,1)}
 .bars i{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}.bars.in i{transform:none}.bars.in i:nth-child(2){transition-delay:.2s}
 @media (max-width:900px){.calcbox{padding:var(--space-xl) var(--space-m)}}
-@media (prefers-reduced-motion:reduce){.rise .ln,.fade,.hero figure img,.hero .lede,.hero .act{transform:none!important;opacity:1!important}.clipin picture{clip-path:none}.marq .track{animation:none}.cad .pulse{animation:none}.cad .dot{transform:none}.bars i{transform:none}}
+@media (prefers-reduced-motion:reduce){.pill{transform:none!important;opacity:1!important}.chip{opacity:1!important;scale:1!important;animation:none!important}[data-karaoke] .kw{opacity:1}.steps .fl{transform:none}.steps li .n{color:var(--wine)!important}.rise .ln,.fade,.hero figure picture,.hero .lede,.hero .act{transform:none!important;opacity:1!important}.clipin picture{clip-path:none}.marq .track{animation:none}.cad .pulse{animation:none}.cad .dot{transform:none}.bars i{transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cad .path{stroke-dashoffset:0}.cad .dot{opacity:1}}
 </style>
 </head>
@@ -324,16 +379,24 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hd" id="hd">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Retenara, home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M25.91 75.10Q25.63 75.10 25.63 74.38V73.95Q25.63 73.66 25.91 73.66Q26.13 73.66 26.6 73.59Q27.06 73.52 27.56 73.45Q28.07 73.38 28.50 73.29Q28.93 73.20 29.11 73.16Q32.76 72.34 32.76 69.00V31.13Q32.76 28.05 30.29 26.76Q28.82 25.97 27.13 25.97H25.77Q25.48 25.97 25.48 25.68V24.82Q25.48 24.53 25.91 24.53L45.60 24.0H49.22Q55.57 24.43 59.86 28.60Q64.14 32.78 64.14 38.90Q64.14 45.01 59.05 48.42Q57.47 49.46 55.64 50.28L66.51 68.03Q69.34 72.70 74.11 74.60Q74.51 74.70 74.51 75.10Q74.51 76.0 73.32 76.0Q65.25 76.0 60.48 69.86Q59.44 68.50 58.40 66.81L49.12 52.25L40.58 51.86H40.29Q39.76 51.86 39.76 52.36V68.89Q39.76 70.87 40.87 71.84Q41.98 72.80 44.71 73.16Q45.42 73.27 46.46 73.47Q47.50 73.66 47.88 73.66Q48.26 73.66 48.26 73.95V74.81Q48.26 75.10 47.97 75.10ZM39.76 26.54V48.27L39.83 49.35Q39.94 50.10 40.51 50.14L44.17 50.35Q54.24 50.35 56.32 43.18Q57.01 40.92 57.01 38.02Q57.01 32.35 53.47 29.09Q49.94 25.82 44.45 25.82Q43.95 25.82 43.52 25.84Q43.09 25.86 42.66 25.88Q42.23 25.90 41.75 25.91Q41.26 25.93 40.51 25.95Q39.76 25.97 39.76 26.54Z" fill="currentColor"/></svg>Retenara</a>
+  <div class="pill">
+    <a class="brand" href="#top" aria-label="Retenara, back to top"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M25.91 75.10Q25.63 75.10 25.63 74.38V73.95Q25.63 73.66 25.91 73.66Q26.13 73.66 26.6 73.59Q27.06 73.52 27.56 73.45Q28.07 73.38 28.50 73.29Q28.93 73.20 29.11 73.16Q32.76 72.34 32.76 69.00V31.13Q32.76 28.05 30.29 26.76Q28.82 25.97 27.13 25.97H25.77Q25.48 25.97 25.48 25.68V24.82Q25.48 24.53 25.91 24.53L45.60 24.0H49.22Q55.57 24.43 59.86 28.60Q64.14 32.78 64.14 38.90Q64.14 45.01 59.05 48.42Q57.47 49.46 55.64 50.28L66.51 68.03Q69.34 72.70 74.11 74.60Q74.51 74.70 74.51 75.10Q74.51 76.0 73.32 76.0Q65.25 76.0 60.48 69.86Q59.44 68.50 58.40 66.81L49.12 52.25L40.58 51.86H40.29Q39.76 51.86 39.76 52.36V68.89Q39.76 70.87 40.87 71.84Q41.98 72.80 44.71 73.16Q45.42 73.27 46.46 73.47Q47.50 73.66 47.88 73.66Q48.26 73.66 48.26 73.95V74.81Q48.26 75.10 47.97 75.10ZM39.76 26.54V48.27L39.83 49.35Q39.94 50.10 40.51 50.14L44.17 50.35Q54.24 50.35 56.32 43.18Q57.01 40.92 57.01 38.02Q57.01 32.35 53.47 29.09Q49.94 25.82 44.45 25.82Q43.95 25.82 43.52 25.84Q43.09 25.86 42.66 25.88Q42.23 25.90 41.75 25.91Q41.26 25.93 40.51 25.95Q39.76 25.97 39.76 26.54Z" fill="currentColor"/></svg><span class="bn">Retenara</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#method">How it works</a>
-      <a href="#proof">Clinical lead</a>
-      <a href="#faq">Questions</a>
-      <a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book an audit</a>
+      <a href="#method" data-sec="method">How it works</a>
+      <a href="#proof" data-sec="proof">Nurse Kae</a>
+      <a href="#faq" data-sec="faq">Questions</a>
     </nav>
+    <a class="btn hbtn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener"><span class="l">Book an audit</span><span class="s">Book</span></a>
+    <button class="mt" type="button" aria-expanded="false" aria-controls="msheet" aria-label="Open menu"><span></span><span></span></button>
   </div>
+  <nav class="sheet-m" id="msheet" aria-label="Menu" hidden>
+    <a href="#method">How it works</a>
+    <a href="#proof">Nurse Kae</a>
+    <a href="#faq">Questions</a>
+    <a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book a free retention audit</a>
+  </nav>
 </header>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 
 <main id="main">
 
@@ -343,7 +406,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
       <h1>Your patients don’t quit at the appointment. They quit between&nbsp;them.</h1>
       <p class="lede">A nurse-led retention department for GLP‑1 programs, med spas and aesthetic clinics. Installed inside your clinic, under your name and your protocols.</p>
       <div class="act">
-        <a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book a free retention audit</a>
+        <a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book a free retention audit <span class="ar" aria-hidden="true">→</span></a>
         <a class="tlink" href="#method">See how it works</a>
       </div>
     </div>
@@ -353,6 +416,8 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
         <source type="image/webp" srcset="hero-tall-800.webp 800w, hero-tall-1200.webp 1200w" sizes="(max-width:900px) 100vw, 40vw">
         <img src="hero-tall-1200.jpg" alt="A nurse in scrubs, smiling" width="1200" height="1595" fetchpriority="high" decoding="async">
       </picture>
+      <div class="chip c1" aria-hidden="true"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i><div><b>Day 3 check-in</b><span>Side effects reviewed</span></div></div>
+      <div class="chip c2" aria-hidden="true"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4v8M4 8h8"/></svg></i><div><b>Refill booked</b><span>Week 4, on program</span></div></div>
     </figure>
   </div>
 </section>
@@ -385,14 +450,14 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
 
 <section class="why" id="why" aria-labelledby="why-h">
   <div class="wrap grid">
-    <h2 id="why-h" class="rise">Not because the medication failed. Because no one checked in between appointments.</h2>
+    <h2 id="why-h" data-karaoke>Not because the medication failed. Because no one checked in between appointments.</h2>
     <div class="stats fade">
       <div class="stat"><span class="num" data-count="53.6" data-dec="1" data-suf="%">53.6%</span><p>of adults on a GLP‑1 for weight stop within a year. 72.2% by year two.</p><a class="src tlink" href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2829779" target="_blank" rel="noopener">JAMA Network Open, 2025</a></div>
       <div class="stat"><span class="num">1 in 12</span><p>are still on the drug at three years.</p><a class="src tlink" href="https://www.primetherapeutics.com/documents/d/primetherapeutics/prime-therapeutics_glp-1-therapy-to-treat-obesity-among-members-without-diabetes_three-year-persistence" target="_blank" rel="noopener">Prime Therapeutics, 2025</a></div>
     </div>
     <div class="text fade">
       <p class="body">Side effects. A plateau at week six. A refill question at 9pm with no one to ask. None of it needs a provider. All of it needs a nurse who picks up.</p>
-      <p class="body">After coaching thousands of weight-loss patients, our clinical lead saw it program after program: what kept patients going wasn’t the medication alone. It was a nurse they could reach between visits.</p>
+      <p class="body">After coaching thousands of weight-loss patients, Nurse Kae saw it program after program: what kept patients going wasn’t the medication alone. It was a nurse they could reach between visits.</p>
     </div>
   </div>
 </section>
@@ -462,12 +527,12 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
       <picture>
         <source type="image/avif" srcset="kae-p-640.avif 640w, kae-p-960.avif 960w, kae-p-1280.avif 1280w" sizes="(max-width:900px) 30rem, 38vw">
         <source type="image/webp" srcset="kae-p-640.webp 640w, kae-p-960.webp 960w, kae-p-1280.webp 1280w" sizes="(max-width:900px) 30rem, 38vw">
-        <img src="kae-p-960.jpg" alt="Karen Grace Genon, RN, Retenara's clinical lead" width="960" height="1200" loading="lazy" decoding="async">
+        <img src="kae-p-960.jpg" alt="Nurse Kae, Retenara’s clinical lead" width="960" height="1200" loading="lazy" decoding="async">
       </picture>
-      <figcaption><b>Karen Grace Genon, RN</b><span>Clinical lead. US-licensed. GLP‑1, peptide and aesthetic programs.</span></figcaption>
+      <figcaption><b>Nurse Kae</b><span>Clinical lead. US-licensed RN. GLP‑1, peptide and aesthetic programs.</span></figcaption>
     </figure>
     <div class="side">
-      <h2 id="proof-h" class="rise">Our clinical lead has done this before.</h2>
+      <h2 id="proof-h" class="rise">Nurse Kae has done this before.</h2>
       <p class="body">These are her results from programs she ran. Your clinic’s first case study is the one we build together.</p>
       <div class="wins fade">
         <div class="win"><span class="num" data-count="10000" data-suf="+">10,000+</span><span class="label">Weight-loss program, nurse coaching</span><p>Members supported while the program grew from 1,500 in four months. Coaching was one of the reasons patients chose it.</p>
@@ -492,9 +557,9 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
   <div class="wrap grid">
     <h2 id="start-h" class="rise">See the results before you commit.</h2>
     <ol class="steps fade">
-      <li><span class="n">1</span><h3>Retention audit</h3><p>Your patient list, reviewed: who is at risk, who lapsed, what is recoverable. 30 minutes, free. If it isn’t worth it, we’ll say so.</p><a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book the audit</a></li>
-      <li><span class="n">2</span><h3>30-day launch</h3><p>Your lapsed patients and every new one, from day one. You see the calls, the escalations and the first report inside a month.</p></li>
-      <li><span class="n">3</span><h3>Your retention department</h3><p>A team sized to your patient count, led by our clinical lead, with a report on your desk every month.</p></li>
+      <li><i class="fl" aria-hidden="true"></i><span class="n">1</span><h3>Retention audit</h3><p>Your patient list, reviewed: who is at risk, who lapsed, what is recoverable. 30 minutes, free. If it isn’t worth it, we’ll say so.</p><a class="btn" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book the audit</a></li>
+      <li><i class="fl" aria-hidden="true"></i><span class="n">2</span><h3>30-day launch</h3><p>Your lapsed patients and every new one, from day one. You see the calls, the escalations and the first report inside a month.</p></li>
+      <li><i class="fl" aria-hidden="true"></i><span class="n">3</span><h3>Your retention department</h3><p>A team sized to your patient count, led by Nurse Kae, with a report on your desk every month.</p></li>
     </ol>
     <div class="sheet fade">
       <div class="top"><h3>What the audit returns</h3><span class="label">Sample figures. Yours come from your patient list.</span></div>
@@ -518,7 +583,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
     </div>
     <div class="list fade">
       <details open><summary>Is this safe for my clinic?</summary><p>Our team works under your clinic’s name, inside your protocols. They coach, educate, check in and flag concerns. Nothing clinical is decided by us: dosing, prescribing and any symptom question go to your providers within four business hours, or to emergency services if urgent. You approve every script before the first call.</p></details>
-      <details><summary>Who actually makes the calls?</summary><p>Registered nurses licensed in the Philippines, trained on your program and your protocols. They introduce themselves as your clinic’s patient support team, and your patients see your name and your number. Scripts, escalations and call reviews are signed off by Karen Grace Genon, a US-licensed RN. We say this up front because you should never find it out later.</p></details>
+      <details><summary>Who actually makes the calls?</summary><p>Registered nurses licensed in the Philippines, trained on your program and your protocols. They introduce themselves as your clinic’s patient support team, and your patients see your name and your number. Scripts, escalations and call reviews are signed off by Nurse Kae, our US-licensed RN. We say this up front because you should never find it out later.</p></details>
       <details><summary>Where do you work?</summary><p>Clinics in the United States and Australia. The cadence runs inside your protocols and your existing EHR, CRM and messaging tools.</p></details>
       <details><summary>Is this for us?</summary><p>Yes if you run a GLP‑1, peptide, hormone, IV or aesthetic program, a telehealth weight-loss service, or a GLP‑1 support brand with 100 or more active patients or subscribers. Not yet if you’re still building your first patient base, or you’re looking for new-patient lead generation. We keep patients, we don’t find them.</p></details>
       <details><summary>How fast can we start, and what’s the commitment?</summary><p>Audit first, no commitment. Then a 30-day launch on a flat fee. From month two, your retention department, sized to your patient count, month to month. We onboard a limited number of clinics each quarter so every one gets our clinical lead’s attention.</p></details>
@@ -534,7 +599,7 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
       <div class="risk"><span class="num" id="ctaVal">$64,800</span><span>a month at risk right now, by your numbers above.</span></div>
     </div>
     <div class="act"><a class="btn inv" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book a free retention audit</a></div>
-    <div class="calbox" id="cal-inline"><p class="fallback">Loading the calendar. If it doesn’t appear, <a class="tlink" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">open it here</a>.</p></div>
+    <div class="calbox" id="cal-inline" data-lenis-prevent><p class="fallback">Loading the calendar. If it doesn’t appear, <a class="tlink" href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">open it here</a>.</p></div>
   </div>
 </section>
 
@@ -551,10 +616,13 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
       <a href="#method">How it works</a><a href="https://cal.com/retenara/free-retention-audit" target="_blank" rel="noopener">Book an audit</a>
       <a href="#proof">Clinical lead</a><a href="#start">How to start</a>
     </nav>
-    <p class="legal">&copy; 2026 Retenara. Clinical lead: Karen Grace Genon, RN. Operations: Arvin De Las Alas. Our team coaches, educates and checks in within your clinic’s protocols. Dosing and prescribing stay with your providers. No weight-loss outcomes or retention percentages are guaranteed.</p>
+    <p class="legal">&copy; 2026 Retenara. Clinical lead: Nurse Kae, US-licensed RN. Operations: Arvin De Las Alas. Our team coaches, educates and checks in within your clinic’s protocols. Dosing and prescribing stay with your providers. No weight-loss outcomes or retention percentages are guaranteed.</p>
   </div>
 </footer>
 
+<script src="js/lenis.min.js" defer></script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
@@ -617,8 +685,55 @@ details p{color:var(--muted);max-width:60ch;padding-bottom:var(--space-l)}
   function go(){ [].forEach.call(document.querySelectorAll('.rise'), split); requestAnimationFrame(function(){ heroH.classList.add('in'); }); observeAll(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
 
-  /* Header rule once scrolled */
-  var hd=document.getElementById('hd'); addEventListener('scroll', function(){ hd.classList.toggle('on', scrollY>8); }, {passive:true});
+  /* Pill header: compacts after a little scroll, lights the current section */
+  var hd=document.getElementById('hd'), pill=hd.querySelector('.pill'), nav=hd.querySelector('.nav'), hbtn=hd.querySelector('.hbtn'), brand=hd.querySelector('.brand');
+  function measure(){ if (innerWidth<=900) return; var cs=getComputedStyle(pill), pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight), gap=parseFloat(cs.columnGap)||10;
+    hd.style.setProperty('--hwc', Math.ceil(brand.querySelector('svg').getBoundingClientRect().width + nav.offsetWidth + hbtn.offsetWidth + gap*3 + pad + 28)+'px'); }
+  var tick=false; function onScroll(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; hd.classList.toggle('on', scrollY>40); }); }
+  addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', measure); onScroll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure); else measure();
+  var secLinks=[].slice.call(nav.querySelectorAll('[data-sec]'));
+  if ('IntersectionObserver' in window) { var sio=new IntersectionObserver(function(en){ en.forEach(function(e){ var a=nav.querySelector('[data-sec="'+e.target.id+'"]'); if(a) a.classList.toggle('cur', e.isIntersecting); }); }, {rootMargin:'-45% 0px -50% 0px'});
+    secLinks.forEach(function(a){ var el=document.getElementById(a.getAttribute('data-sec')); if(el) sio.observe(el); }); }
+
+  /* Mobile menu */
+  var mt=hd.querySelector('.mt'), sheet=document.getElementById('msheet'), scrim=document.getElementById('scrim');
+  function openM(){ sheet.hidden=false; requestAnimationFrame(function(){ sheet.classList.add('open'); scrim.classList.add('open'); }); mt.setAttribute('aria-expanded','true'); mt.setAttribute('aria-label','Close menu'); if (window.lenis) lenis.stop(); sheet.querySelector('a').focus(); }
+  function closeM(focus){ if (mt.getAttribute('aria-expanded')!=='true') return; sheet.classList.remove('open'); scrim.classList.remove('open'); mt.setAttribute('aria-expanded','false'); mt.setAttribute('aria-label','Open menu'); if (window.lenis) lenis.start(); setTimeout(function(){ if (mt.getAttribute('aria-expanded')==='false') sheet.hidden=true; }, reduce?0:260); if (focus) mt.focus(); }
+  mt.addEventListener('click', function(){ mt.getAttribute('aria-expanded')==='true' ? closeM(true) : openM(); });
+  scrim.addEventListener('click', function(){ closeM(false); });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('a')) closeM(false); });
+  addEventListener('keydown', function(e){ if (e.key==='Escape') closeM(true); });
+
+  /* Smooth scroll (Lenis) and scroll-linked motion (GSAP ScrollTrigger) */
+  function motion(){
+    var G=window.gsap, ST=window.ScrollTrigger;
+    if (!reduce && window.Lenis){
+      var l=window.lenis=new Lenis({lerp:0.12, wheelMultiplier:1});
+      if (G){ l.on('scroll', function(){ ST && ST.update(); }); G.ticker.add(function(t){ l.raf(t*1000); }); G.ticker.lagSmoothing(0); }
+      else { (function raf(t){ l.raf(t); requestAnimationFrame(raf); })(); }
+      document.addEventListener('click', function(e){ var a=e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href'); if(h.length<2) return; var el=document.querySelector(h); if(!el) return; e.preventDefault(); l.scrollTo(h==='#top'?0:el, {offset:-96}); history.replaceState(null,'',h); });
+    }
+    if (reduce || !G || !ST){ root.classList.add('no-gsap'); [].forEach.call(document.querySelectorAll('.steps li'), function(li){ li.classList.add('on'); }); return; }
+    G.registerPlugin(ST);
+    /* Statement fills word by word as you scroll, and empties if you scroll back */
+    [].forEach.call(document.querySelectorAll('[data-karaoke]'), function(el){
+      var words=el.textContent.trim().split(/\s+/);
+      el.innerHTML=words.map(function(w){ return '<span class="kw">'+w+'</span>'; }).join(' ');
+      G.fromTo(el.querySelectorAll('.kw'), {opacity:.2}, {opacity:1, ease:'none', stagger:.1, scrollTrigger:{trigger:el, start:'top 80%', end:'center 45%', scrub:true}});
+    });
+    /* Steps: the line fills as you read down, the number lights when reached */
+    [].forEach.call(document.querySelectorAll('.steps li'), function(li, i){
+      G.to(li.querySelector('.fl'), {scaleX:1, ease:'none', scrollTrigger:{trigger:li, start:'top 85%', end:'top 55%', scrub:true, onUpdate:function(s){ li.classList.toggle('on', s.progress>.98); }}});
+    });
+    /* Gentle depth on the photos */
+    G.fromTo('.hero figure img', {yPercent:0, scale:1.08}, {yPercent:5, scale:1.08, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    G.fromTo('.proof figure img', {yPercent:-4, scale:1.08}, {yPercent:4, scale:1.08, ease:'none', scrollTrigger:{trigger:'.proof figure', start:'top bottom', end:'bottom top', scrub:true}});
+    /* Marquee leans with scroll speed */
+    var tr=document.querySelector('.marq .track'); if (tr) ST.create({onUpdate:function(s){ var v=Math.max(-1,Math.min(1,s.getVelocity()/2500)); G.to(tr,{skewX:-v*6, duration:.4, overwrite:true}); }});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ST.refresh(); });
+  }
+  if (document.readyState==='complete') motion(); else addEventListener('load', motion);
 
   /* Calendar loads only when the booking section is near */
   var calLoaded=false;
